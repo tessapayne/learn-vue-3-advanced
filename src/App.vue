@@ -1,82 +1,31 @@
 <template>
-  <h1>{{ message }}</h1>
-  <div>
-    <form @submit.prevent="register">
-      <div>
-        <label for="email">Email:</label>
-        <input
-          id="email"
-          v-model="email"
-          type="email"
-          placeholder="Enter your email"
-        />
-      </div>
-      <div>
-        <label for="password">Password:</label>
-        <input
-          id="password"
-          v-model="password"
-          type="password"
-          placeholder="Create a password"
-        />
-      </div>
-      <button type="submit" :disabled="!isFormValid">Register</button>
-    </form>
-  </div>
-  <hr />
   <div class="card">
-    <h2>Name: {{ wizard1.name }}</h2>
-    <h2>Wand: {{ wizard1.wand }}</h2>
-    <h2>Age: {{ wizard1.age }}</h2>
-    <button @click="wizard1.name = wizard1.name.toUpperCase()">
-      Change name to upper case
-    </button>
-    <button @click="wizard1.wand.core = 'Unicorn hair'">
-      Change wand core
-    </button>
-    <button @click="wizard1.age = 20">Change age</button>
+    <h1 ref="title">Hello, Template Refs!</h1>
+    <input type="text" ref="input" /> 
+    <button @click="printDomElements">Print DOM elements in console log</button>
+    <button @click="changeTitle">Change title</button>
   </div>
 </template>
 
 <script setup>
-import { ref, watch, watchEffect } from 'vue'
-let message = ref('Hello, watchEffect!')
-const email = ref('')
-const password = ref('')
-const isFormValid = ref(false)
+import { onMounted, ref } from 'vue'
 
-//tracks reactive data used in the callback function
-//this example tracks email and password as dependencies
-watchEffect(() => {
-  console.log('watchEffect') //more efficient
-  const hasEmail = email.value.length > 0
-  const hasPassword = password.value.length > 0
-  isFormValid.value = hasEmail && hasPassword
-})
+//name must match the template ref value
+let title = ref()
+const input = ref()
 
-const register = () => {
-  alert('Registration successful!')
+function printDomElements() {
+  console.log(title.value)
+  console.log(input.value)
 }
 
-let wizard1 = ref({
-  id: 1001,
-  name: 'Harry Potter',
-  house: 'Gryffindor',
-  age: 17,
-  wand: {
-    core: 'Phoenix feather',
-    wood: 'Holly'
-  }
-})
+function changeTitle() {
+  title.value.innerText = 'Hello world!'
+}
 
-//watchEffect simplifies the code by automatically tracking all reactice data used within the callback function
-watchEffect(() => {
-  console.log(wizard1.value.name, wizard1.value.wand.core)
-})
-
-//watchEffect is NOT deep watch
-watchEffect(() => {
-  console.log(wizard1.value)
+//vue lifecyle hook function
+onMounted(() => {
+  input.value.focus() //input box automatically gets the focus. can start typing things
 })
 </script>
 
