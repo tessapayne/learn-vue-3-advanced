@@ -1,31 +1,66 @@
 <template>
+  <h1>{{ message }}</h1>
   <div class="card">
-    <h1 ref="title">Hello, Template Refs!</h1>
-    <input type="text" ref="input" /> 
-    <button @click="printDomElements">Print DOM elements in console log</button>
-    <button @click="changeTitle">Change title</button>
+    <h2 ref="title">This is the App component.</h2>
+    <h2>Number: {{ number }}</h2>
+    <button @click="number++">Increment number by one</button>
+    <button @click="isShow = !isShow">Toggle component1</button>
+    <Component1 v-if="isShow"></Component1>
   </div>
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import {
+  ref,
+  onBeforeMount,
+  onMounted,
+  onBeforeUpdate,
+  onUpdated,
+  onBeforeUnmount,
+  onUnmounted,
+  watch
+} from 'vue'
 
-//name must match the template ref value
-let title = ref()
-const input = ref()
+import Component1 from './Component1.vue'
 
-function printDomElements() {
-  console.log(title.value)
-  console.log(input.value)
-}
+let message = ref('Hello, Lifecycle Hooks!')
 
-function changeTitle() {
-  title.value.innerText = 'Hello world!'
-}
+let number = ref(1)
+let title = ref(null)
 
-//vue lifecyle hook function
+let isShow = ref(true)
+
+console.log('App component is setup.') //executed in the setup method
+
+//this method takes a callback function as an argument
+//idea is simple
+//Before mount: the component has not been mounted to the DOM tree 
+//Cannot access the HTML elements defined in the template of a component
+onBeforeMount(() => {
+  console.log('App component is before mount.')
+  console.log(number.value) //accessing 2 ref data defined above
+  console.log(title.value) 
+})
+//Mounted state: The component instance is mounted to the DOM
+//HTML elements are accessible within the unmounted hook function 
 onMounted(() => {
-  input.value.focus() //input box automatically gets the focus. can start typing things
+  console.log('App component is mounted.')
+  console.log(title.value) 
+})
+onBeforeUpdate(() => {
+  console.log('App component is before update.')
+})
+onUpdated(() => {
+  console.log('App component is updated.')
+})
+onBeforeUnmount(() => {
+  console.log('App component is before unmount.')
+})
+onUnmounted(() => {
+  console.log('App component is unmounted.')
+})
+watch(number, () => {
+  console.log('number changes!')
 })
 </script>
 
@@ -36,4 +71,4 @@ onMounted(() => {
   padding: 20px 10px;
   margin-bottom: 10px;
 }
-</style>
+</style> 
